@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Basic -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Sol Traveling Massage | Mobile Massage Therapy at Home, Hotel, or Office</title>
+  <meta name="description" content="Licensed mobile massage therapists delivering on-site Swedish, Deep Tissue, Sports, and Prenatal massages. Easy booking. Available 7 days a week, 8am–9pm." />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <link rel="icon" href="/static/favicon.ico" />
+
+  <!-- Canonical (update to your domain after you add it in Vercel) -->
+  <link rel="canonical" href="https://www.example.com/" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:title" content="Sol Traveling Massage" />
+  <meta property="og:description" content="Relaxation delivered to your door. Licensed mobile massage therapists. Book Swedish, Deep Tissue, Sports, and Prenatal massages." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.example.com/" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?q=80&w=1200&auto=format&fit=crop" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#f59e0b" />
+
+  <!-- Tailwind (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- AOS (Animate On Scroll) -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+  <!-- Feather for other icons (menu, check, etc.) -->
+  <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js" defer></script>
+
+  <!-- Structured Data: Local Business (MassageTherapist) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MassageTherapist",
+    "name": "Sol Traveling Massage",
+    "description": "Licensed mobile massage therapists delivering Swedish, Deep Tissue, Sports, and Prenatal massages to your home, hotel, or office.",
+    "image": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?q=80&w=1200&auto=format&fit=crop",
+    "telephone": "+1-555-123-4567",
+    "email": "book@solmassage.com",
+    "areaServed": "Greater Metro Area",
+    "url": "https://www.example.com/",
+    "priceRange": "$$",
+    "openingHours": "Mo-Su 08:00-21:00",
+    "sameAs": []
+  }
+  </script>
+
+  <!-- Structured Data: FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Do you bring all the equipment?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. We bring a massage table, fresh linens, oils, and relaxing music—everything needed for your session." }
+      },
+      {
+        "@type": "Question",
+        "name": "Where do you offer mobile massage?",
+        "acceptedAnswer": { "@type": "Answer", "text": "We serve the Greater Metro Area, including homes, hotels, and offices." }
+      },
+      {
+        "@type": "Question",
+        "name": "What are your hours?",
+        "acceptedAnswer": { "@type": "Answer", "text": "We’re available 7 days a week from 8:00 AM to 9:00 PM." }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    .hero-gradient { background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); }
+    .massage-bg {
+      background-image: url("https://images.unsplash.com/photo-1544161515-4ab6ce6db874?q=80&w=1600&auto=format&fit=crop");
+      background-size: cover; background-position: center;
+    }
+    .form-shadow { box-shadow: 0 20px 25px -5px rgba(0,0,0,.1), 0 10px 10px -5px rgba(0,0,0,.04); }
+    .btn-primary { background-color: #f59e0b; transition: all .3s ease; }
+    .btn-primary:hover { background-color: #d97706; transform: translateY(-2px); }
+    :focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+    /* Solid star icon: size controlled via w-4 h-4 etc. */
+    .star-solid { width: 1rem; height: 1rem; display: inline-block; }
+  </style>
+</head>
+<body class="font-sans antialiased text-gray-800">
+  <!-- Skip link -->
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 bg-yellow-100 text-yellow-900 px-3 py-2 rounded">Skip to content</a>
+
+  <!-- Navigation -->
+  <nav class="bg-white shadow-sm fixed w-full z-20" role="navigation" aria-label="Primary">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16">
+        <a href="/" class="flex items-center" aria-label="Sol Traveling Massage Home">
+          <i data-feather="sun" class="text-yellow-500 w-8 h-8" aria-hidden="true"></i>
+          <span class="ml-2 text-xl font-bold text-gray-800">Sol Traveling Massage</span>
+        </a>
+        <div class="hidden md:flex md:items-center space-x-8">
+          <a href="#services" class="text-gray-700 hover:text-yellow-600 px-3 py-2 text-sm font-medium">Services</a>
+          <a href="#about" class="text-gray-700 hover:text-yellow-600 px-3 py-2 text-sm font-medium">About</a>
+          <a href="#testimonials" class="text-gray-700 hover:text-yellow-600 px-3 py-2 text-sm font-medium">Testimonials</a>
+          <a href="#contact" class="bg-yellow-500 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-yellow-600 transition duration-300">Book Now</a>
+        </div>
+        <div class="-mr-2 flex items-center md:hidden">
+          <button id="mobileMenuButton" type="button"
+            class="inline-flex items-center justify-center p-2 rounded-md text-gray-500 hover:text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-yellow-500"
+            aria-controls="mobile-menu" aria-expanded="false">
+            <i data-feather="menu" aria-hidden="true"></i>
+            <span class="sr-only">Open main menu</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+      <div class="px-2 pt-2 pb-3 space-y-1">
+        <a href="#services" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-100">Services</a>
+        <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-100">About</a>
+        <a href="#testimonials" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-100">Testimonials</a>
+        <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-white bg-yellow-500 hover:bg-yellow-600">Book Now</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <!-- Hero Section -->
+    <header class="hero-gradient pt-24 pb-16 md:py-32">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="lg:grid lg:grid-cols-2 lg:gap-8 items-center">
+          <div class="lg:pr-12" data-aos="fade-right">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+              Relaxation <span class="text-yellow-500">Delivered</span> to Your Doorstep
+            </h1>
+            <p class="text-lg text-gray-700 mb-8">
+              Licensed mobile massage therapists bring Swedish, Deep Tissue, Sports, and Prenatal massages to your home, hotel, or office.
+            </p>
+            <nav class="flex space-x-4" aria-label="Primary call to actions">
+              <a href="#contact" class="btn-primary text-white px-6 py-3 rounded-md text-lg font-medium">Book Your Session</a>
+              <a href="#services" class="bg-white text-gray-700 px-6 py-3 rounded-md text-lg font-medium border border-gray-200 hover:bg-gray-50 transition duration-300">Our Services</a>
+            </nav>
+          </div>
+          <div class="mt-12 lg:mt-0" data-aos="fade-left">
+            <div class="massage-bg rounded-xl h-96 w-full overflow-hidden shadow-xl" role="img" aria-label="Relaxing massage scene"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl font-bold text-gray-900 mb-4" data-aos="fade-up">Our Massage Services</h2>
+          <p class="text-lg text-gray-700 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+            Tailored treatments to meet your specific needs and promote overall wellness.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <article class="bg-gray-50 p-8 rounded-xl hover:shadow-lg transition duration-300" data-aos="fade-up" itemscope itemtype="https://schema.org/Service">
+            <meta itemprop="serviceType" content="Swedish Massage" />
+            <div class="bg-yellow-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+              <i data-feather="activity" class="text-yellow-600 w-8 h-8" aria-hidden="true"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-3" itemprop="name">Swedish Massage</h3>
+            <p class="text-gray-700 mb-4" itemprop="description">
+              Gentle, relaxing massage that improves circulation and eases muscle tension with long, flowing strokes.
+            </p>
+            <p class="text-yellow-700 font-medium" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+              <span itemprop="priceCurrency" content="USD">$</span><span itemprop="price" content="99">99</span> · 60 min
+            </p>
+          </article>
+
+          <article class="bg-gray-50 p-8 rounded-xl hover:shadow-lg transition duration-300" data-aos="fade-up" data-aos-delay="100" itemscope itemtype="https://schema.org/Service">
+            <meta itemprop="serviceType" content="Deep Tissue Massage" />
+            <div class="bg-yellow-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+              <i data-feather="target" class="text-yellow-600 w-8 h-8" aria-hidden="true"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-3" itemprop="name">Deep Tissue</h3>
+            <p class="text-gray-700 mb-4" itemprop="description">
+              Targets chronic muscle tension and knots with slower, deeper strokes to reach deeper layers of muscle.
+            </p>
+            <p class="text-yellow-700 font-medium" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+              <span itemprop="priceCurrency" content="USD">$</span><span itemprop="price" content="149">149</span> · 90 min
+            </p>
+          </article>
+
+          <article class="bg-gray-50 p-8 rounded-xl hover:shadow-lg transition duration-300" data-aos="fade-up" data-aos-delay="200" itemscope itemtype="https://schema.org/Service">
+            <meta itemprop="serviceType" content="Sports Massage" />
+            <div class="bg-yellow-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+              <i data-feather="wind" class="text-yellow-600 w-8 h-8" aria-hidden="true"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-3" itemprop="name">Sports Massage</h3>
+            <p class="text-gray-700 mb-4" itemprop="description">
+              Designed for athletes to help prevent injuries, prepare for events, and recover after competitions.
+            </p>
+            <p class="text-yellow-700 font-medium" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+              <span itemprop="priceCurrency" content="USD">$</span><span itemprop="price" content="119">119</span> · 75 min
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section (IMAGE FIXED) -->
+    <section id="about" class="py-16 bg-gray-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="lg:grid lg:grid-cols-2 lg:gap-12 items-center">
+          <div class="mb-12 lg:mb-0" data-aos="fade-right">
+            <div class="relative rounded-xl overflow-hidden shadow-xl h-96">
+              <!-- Replaced with a reliable Unsplash image (HTTPS, no 404) -->
+              <img
+                src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?q=80&w=1200&auto=format&fit=crop"
+                alt="Licensed massage therapist providing a relaxing massage"
+                class="w-full h-full object-cover"
+                loading="lazy"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-50"></div>
+              <div class="absolute bottom-0 left-0 p-6 text-white">
+                <p class="text-sm">Licensed &amp; Certified Therapists</p>
+              </div>
+            </div>
+          </div>
+          <div data-aos="fade-left">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">About Sol Traveling Massage</h2>
+            <p class="text-gray-700 mb-4">
+              Founded in 2015, Sol Traveling Massage brings the spa experience directly to you. Our mission is to make professional massage therapy accessible and convenient without compromising on quality.
+            </p>
+            <p class="text-gray-700 mb-6">
+              We bring everything needed for your session—massage table, fresh linens, oils, and music—so you can simply relax.
+            </p>
+            <div class="grid grid-cols-2 gap-4 mb-6">
+              <div class="flex items-center">
+                <i data-feather="check-circle" class="text-yellow-500 mr-2" aria-hidden="true"></i>
+                <span class="text-gray-800">100% Licensed</span>
+              </div>
+              <div class="flex items-center">
+                <i data-feather="check-circle" class="text-yellow-500 mr-2" aria-hidden="true"></i>
+                <span class="text-gray-800">Fully Insured</span>
+              </div>
+              <div class="flex items-center">
+                <i data-feather="check-circle" class="text-yellow-500 mr-2" aria-hidden="true"></i>
+                <span class="text-gray-800">5+ Years Experience</span>
+              </div>
+              <div class="flex items-center">
+                <i data-feather="check-circle" class="text-yellow-500 mr-2" aria-hidden="true"></i>
+                <span class="text-gray-800">Customized Sessions</span>
+              </div>
+            </div>
+            <a href="#contact" class="btn-primary text-white px-6 py-3 rounded-md text-lg font-medium inline-block">Book Your Appointment</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section (ALL WOMEN + FULL STARS) -->
+    <section id="testimonials" class="py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl font-bold text-gray-900 mb-4" data-aos="fade-up">Client Testimonials</h2>
+          <p class="text-lg text-gray-700 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+            Hear what our clients say about their Sol Traveling Massage experience.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <!-- 1 -->
+          <figure class="bg-gray-50 p-8 rounded-xl" data-aos="fade-up">
+            <figcaption class="flex items-center mb-4">
+              <img
+                class="w-12 h-12 rounded-full border-2 border-white"
+                src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200&auto=format&fit=crop"
+                alt="Client Sarah J."
+                loading="lazy"
+              />
+              <div class="ml-4">
+                <p class="font-bold text-gray-900">Sarah J.</p>
+                <div class="flex text-yellow-500" aria-label="5 out of 5 stars">
+                  <!-- Solid stars -->
+                  <svg class="star-solid fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.802 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.802-2.034a1 1 0 00-1.176 0l-2.802 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  <svg class="star-solid fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.802 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.802-2.034a1 1 0 00-1.176 0l-2.802 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  <svg class="star-solid fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.802 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.802-2.034a1 1 0 00-1.176 0l-2.802 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  <svg class="star-solid fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.802 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.802-2.034a1 1 0 00-1.176 0l-2.802 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  <svg class="star-solid fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.802 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.802-2.034a1 1 0 00-1.176 0l-2.802 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                </div>
+              </div>
+            </figcaption>
+            <blockquote class="text-gray-700 italic">
+              “As a busy mom, I never have time for self-care. Sol brings the spa to me after the kids are in bed. It's been life-changing!”
+            </blockquote>
+          </figure>
+
+          <!-- 2 -->
+          <figure class="bg-gray-50 p-8 rounded-xl" data-aos="fade-up" data-aos-delay="100">
+            <figcaption class="flex items-center mb-4">
+              <img
+                class="w-12 h-12 rounded-full border-2 border-white"
+                src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=200&auto=format&fit=crop"
+                alt="Client Ava M."
+                loading="lazy"
+              />
+              <div class="ml-4">
+                <p class="font-bold text-gray-900">Ava M.</p>
+                <div class="flex text-yellow-500" aria-label="5 out of 5 stars">
+                  <svg class="star-solid fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.802 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.802-2.034a1 1 0 00-1.176 0l-2.802 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  <svg class="star-solid fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.802 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.802-2.034a1 1 0 00-1.176 0l-2.802 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  <svg class="star-solid fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.802 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.802-2.034a1 1 0 00-1.176 0l-2.802 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  <svg class="star-solid fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.802 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.802-2.034a1 1 0 00-1.176 0l-2.802 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  <svg class="star-solid fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.802 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.802-2.034a1 1 0 00-1.176 0l-2.802 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                </div>
+              </div>
+            </figcaption>
+            <blockquote class="text-gray-700 italic">
+              “The convenience of having a massage at my office during lunch breaks has improved my productivity and reduced my back pain significantly.”
+            </blockquote>
+          </figure>
+
+          <!-- 3 -->
+          <figure class="bg-gray-50 p-8 rounded-xl" data-aos="fade-up" data-aos-delay="200">
+            <figcaption class="flex items-center mb-4">
+              <img
+                class="w-12 h-12 rounded-full border-2 border-white"
+                src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=200&auto=format&fit=crop"
+                alt="Client Emily R."
+                loading="lazy"
+              />
+              <div class="ml-4">
+                <p class="font-bold text-gray-900">Emily R.</p>
+                <div class="flex text-yellow-500" aria-label="5 out of 5 stars">
+                  <svg class="star-solid fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.802 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.802-2.034a1 1 0 00-1.176 0l-2.802 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  <svg class="star-solid fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.802 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.802-2.034a1 1 0 00-1.176 0l-2.802 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  <svg class="star-solid fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.802 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.802-2.034a1 1 0 00-1.176 0l-2.802 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  <svg class="star-solid fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.802 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.802-2.034a1 1 0 00-1.176 0l-2.802 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  <svg class="star-solid fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.802 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.802-2.034a1 1 0 00-1.176 0l-2.802 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                </div>
+              </div>
+            </figcaption>
+            <blockquote class="text-gray-700 italic">
+              “I booked Sol for my bachelorette party and it was the highlight! The therapist was professional and made everyone feel comfortable.”
+            </blockquote>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA / Contact Section -->
+    <section id="contact" class="py-16 bg-yellow-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="lg:grid lg:grid-cols-2 lg:gap-12 items-center">
+          <div class="mb-12 lg:mb-0" data-aos="fade-right">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">Ready to Relax?</h2>
+            <p class="text-gray-700 mb-6">
+              Schedule your mobile massage session today. Fill out the form and we'll contact you within 24 hours to confirm your appointment.
+            </p>
+            <ul class="space-y-4">
+              <li class="flex items-center">
+                <i data-feather="phone" class="text-yellow-500 mr-3" aria-hidden="true"></i>
+                <a class="text-gray-800 hover:underline" href="tel:+15551234567">(555) 123-4567</a>
+              </li>
+              <li class="flex items-center">
+                <i data-feather="mail" class="text-yellow-500 mr-3" aria-hidden="true"></i>
+                <a class="text-gray-800 hover:underline" href="mailto:book@solmassage.com">book@solmassage.com</a>
+              </li>
+              <li class="flex items-center">
+                <i data-feather="clock" class="text-yellow-500 mr-3" aria-hidden="true"></i>
+                <span class="text-gray-800">Available 7 days a week, 8am–9pm</span>
+              </li>
+            </ul>
+          </div>
+          <div class="bg-white p-8 rounded-xl form-shadow" data-aos="fade-left">
+            <!-- Add a real action to collect leads (e.g., Formspark/Getform or /api/lead) -->
+            <form action="#" method="POST" novalidate>
+              <div class="mb-6">
+                <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Name</label>
+                <input type="text" id="name" name="name" autocomplete="name" required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-yellow-500 focus:border-yellow-500"
+                  placeholder="Your name" />
+              </div>
+              <div class="mb-6">
+                <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                <input type="email" id="email" name="email" autocomplete="email" required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-yellow-500 focus:border-yellow-500"
+                  placeholder="your@email.com" />
+              </div>
+              <div class="mb-6">
+                <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel"
+                  class="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-yellow-500 focus:border-yellow-500"
+                  placeholder="(555) 555-5555" />
+              </div>
+              <div class="mb-6">
+                <label for="service" class="block text-sm font-medium text-gray-700 mb-1">Service</label>
+                <select id="service" name="service"
+                  class="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-yellow-500 focus:border-yellow-500">
+                  <option value="">Select a service</option>
+                  <option value="swedish">Swedish Massage</option>
+                  <option value="deep-tissue">Deep Tissue</option>
+                  <option value="sports">Sports Massage</option>
+                  <option value="prenatal">Prenatal Massage</option>
+                  <option value="couples">Couples Massage</option>
+                </select>
+              </div>
+              <div class="mb-6">
+                <label for="date" class="block text-sm font-medium text-gray-700 mb-1">Preferred Date</label>
+                <input type="date" id="date" name="date"
+                  class="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-yellow-500 focus:border-yellow-500" />
+              </div>
+              <!-- Honeypot -->
+              <div class="hidden">
+                <label>Leave this field empty<input type="text" name="_hp" tabindex="-1" autocomplete="off" /></label>
+              </div>
+              <button type="submit" class="w-full btn-primary text-white px-6 py-3 rounded-md text-lg font-medium">
+                Request Appointment
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-12" role="contentinfo">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-8">
+        <section aria-labelledby="footer-brand">
+          <h2 id="footer-brand" class="sr-only">Brand</h2>
+          <div class="flex items-center mb-4">
+            <i data-feather="sun" class="text-yellow-500 w-8 h-8" aria-hidden="true"></i>
+            <span class="ml-2 text-xl font-bold">Sol Traveling Massage</span>
+          </div>
+          <p class="text-gray-400">Bringing relaxation and wellness directly to you since 2015.</p>
+        </section>
+
+        <nav aria-labelledby="footer-services">
+          <h2 id="footer-services" class="text-lg font-semibold mb-4">Services</h2>
+          <ul class="space-y-2">
+            <li><a href="#services" class="text-gray-400 hover:text-yellow-500 transition">Swedish Massage</a></li>
+            <li><a href="#services" class="text-gray-400 hover:text-yellow-500 transition">Deep Tissue</a></li>
+            <li><a href="#services" class="text-gray-400 hover:text-yellow-500 transition">Sports Massage</a></li>
+            <li><a href="#services" class="text-gray-400 hover:text-yellow-500 transition">Prenatal Massage</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="footer-company">
+          <h2 id="footer-company" class="text-lg font-semibold mb-4">Company</h2>
+          <ul class="space-y-2">
+            <li><a href="#about" class="text-gray-400 hover:text-yellow-500 transition">About Us</a></li>
+            <li><a href="#testimonials" class="text-gray-400 hover:text-yellow-500 transition">Testimonials</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-yellow-500 transition">Our Therapists</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-yellow-500 transition">FAQ</a></li>
+          </ul>
+        </nav>
+
+        <address class="not-italic">
+          <h2 class="text-lg font-semibold mb-4">Contact</h2>
+          <ul class="space-y-2">
+            <li class="flex items-center">
+              <i data-feather="phone" class="w-4 h-4 mr-2 text-gray-400" aria-hidden="true"></i>
+              <a class="text-gray-400 hover:text-yellow-500" href="tel:+15551234567">(555) 123-4567</a>
+            </li>
+            <li class="flex items-center">
+              <i data-feather="mail" class="w-4 h-4 mr-2 text-gray-400" aria-hidden="true"></i>
+              <a class="text-gray-400 hover:text-yellow-500" href="mailto:book@solmassage.com">book@solmassage.com</a>
+            </li>
+            <li class="flex items-center">
+              <i data-feather="map-pin" class="w-4 h-4 mr-2 text-gray-400" aria-hidden="true"></i>
+              <span class="text-gray-400">Serving the Greater Metro Area</span>
+            </li>
+          </ul>
+        </address>
+      </div>
+      <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+        <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2025 Sol Traveling Massage. All rights reserved.</p>
+        <div class="flex space-x-6">
+          <a href="#" aria-label="Facebook" class="text-gray-400 hover:text-yellow-500">
+            <i data-feather="facebook" aria-hidden="true"></i>
+          </a>
+          <a href="#" aria-label="Instagram" class="text-gray-400 hover:text-yellow-500">
+            <i data-feather="instagram" aria-hidden="true"></i>
+          </a>
+          <a href="#" aria-label="Twitter / X" class="text-gray-400 hover:text-yellow-500">
+            <i data-feather="twitter" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
+  <script>
+    // Run after page load
+    window.addEventListener("DOMContentLoaded", function () {
+      if (window.AOS) AOS.init({ duration: 800, easing: "ease-in-out", once: true });
+      if (window.feather) feather.replace();
+
+      const btn = document.getElementById("mobileMenuButton");
+      const menu = document.getElementById("mobile-menu");
+      if (btn && menu) {
+        btn.addEventListener("click", () => {
+          const isOpen = !menu.classList.contains("hidden");
+          menu.classList.toggle("hidden");
+          btn.setAttribute("aria-expanded", String(!isOpen));
+        });
+      }
+    });
+  </script>
+</body>
+</html>
